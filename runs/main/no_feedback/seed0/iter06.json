@@ -1,0 +1,678 @@
+{
+  "iteration": 6,
+  "group": "no_feedback",
+  "seed": 0,
+  "temperature": 0.0,
+  "timestamp": "2026-12-28T16:53:29.610295+00:00",
+  "seconds": 5.093884799999614,
+  "harness_before": "2a63a91ed35b20e18843f935ee86063c6a11c5ea0abace689a476f3ddaaabe24",
+  "harness_after": "2a63a91ed35b20e18843f935ee86063c6a11c5ea0abace689a476f3ddaaabe24",
+  "request": {
+    "prompt": "Optimize COCO box mAP for frozen YOLOv8n. Choose one edit, all others stay fixed.\nResolution 640, flip False, TTA [640, 1024] (640 means current resolution), max detections 300, NMS IoU 0.7, class-agnostic False, rules [].\nDev mAP 0.40811, AP50 0.55372, F1 0.51169.\nTried NMS IoU=0.4, delta mAP -0.00929, accepted False.\nTried drop {'area_lt': 16}, delta mAP +0.00000, accepted False.\nTried max detections=100, delta mAP -0.00102, accepted False.\nTried TTA sizes=[640, 1024], delta mAP +0.01468, accepted True.\nTried drop {'aspect_ratio_gt': 10}, delta mAP -0.00002, accepted False.\nHigher resolution can help small objects. TTA can improve recall. Lower NMS IoU reduces duplicates but may suppress crowded objects.\nA. class-agnostic NMS=True\nB. resolution=960\nC. NMS IoU=0.55\nD. horizontal flip TTA=True\nE. TTA sizes=[640, 800, 1024]\nF. NMS IoU=0.65\nG. NMS IoU=0.6\nH. TTA sizes=[640, 800]\nI. drop {'class': 'car', 'area_lt': 64}\nJ. drop {'class': 'person', 'area_lt': 64}\nK. NMS IoU=0.75\nL. resolution=800\nM. TTA sizes=[640]\nN. NMS IoU=0.8\nO. NMS IoU=0.5\nP. resolution=1280\nWhich option will improve mAP most? Reply with one letter only.",
+    "options": {
+      "A": {
+        "edit": "class-agnostic NMS=True",
+        "ops": [
+          {
+            "op": "set",
+            "path": "postprocess.agnostic_nms",
+            "value": true
+          }
+        ]
+      },
+      "B": {
+        "edit": "resolution=960",
+        "ops": [
+          {
+            "op": "set",
+            "path": "preprocess.imgsz",
+            "value": 960
+          }
+        ]
+      },
+      "C": {
+        "edit": "NMS IoU=0.55",
+        "ops": [
+          {
+            "op": "set",
+            "path": "postprocess.iou",
+            "value": 0.55
+          }
+        ]
+      },
+      "D": {
+        "edit": "horizontal flip TTA=True",
+        "ops": [
+          {
+            "op": "set",
+            "path": "inference.tta_hflip",
+            "value": true
+          }
+        ]
+      },
+      "E": {
+        "edit": "TTA sizes=[640, 800, 1024]",
+        "ops": [
+          {
+            "op": "set",
+            "path": "inference.tta_scales",
+            "value": [
+              640,
+              800,
+              1024
+            ]
+          }
+        ]
+      },
+      "F": {
+        "edit": "NMS IoU=0.65",
+        "ops": [
+          {
+            "op": "set",
+            "path": "postprocess.iou",
+            "value": 0.65
+          }
+        ]
+      },
+      "G": {
+        "edit": "NMS IoU=0.6",
+        "ops": [
+          {
+            "op": "set",
+            "path": "postprocess.iou",
+            "value": 0.6
+          }
+        ]
+      },
+      "H": {
+        "edit": "TTA sizes=[640, 800]",
+        "ops": [
+          {
+            "op": "set",
+            "path": "inference.tta_scales",
+            "value": [
+              640,
+              800
+            ]
+          }
+        ]
+      },
+      "I": {
+        "edit": "drop {'class': 'car', 'area_lt': 64}",
+        "ops": [
+          {
+            "op": "add_rule",
+            "value": {
+              "when": {
+                "class": "car",
+                "area_lt": 64
+              },
+              "then": "drop"
+            }
+          }
+        ]
+      },
+      "J": {
+        "edit": "drop {'class': 'person', 'area_lt': 64}",
+        "ops": [
+          {
+            "op": "add_rule",
+            "value": {
+              "when": {
+                "class": "person",
+                "area_lt": 64
+              },
+              "then": "drop"
+            }
+          }
+        ]
+      },
+      "K": {
+        "edit": "NMS IoU=0.75",
+        "ops": [
+          {
+            "op": "set",
+            "path": "postprocess.iou",
+            "value": 0.75
+          }
+        ]
+      },
+      "L": {
+        "edit": "resolution=800",
+        "ops": [
+          {
+            "op": "set",
+            "path": "preprocess.imgsz",
+            "value": 800
+          }
+        ]
+      },
+      "M": {
+        "edit": "TTA sizes=[640]",
+        "ops": [
+          {
+            "op": "set",
+            "path": "inference.tta_scales",
+            "value": [
+              640
+            ]
+          }
+        ]
+      },
+      "N": {
+        "edit": "NMS IoU=0.8",
+        "ops": [
+          {
+            "op": "set",
+            "path": "postprocess.iou",
+            "value": 0.8
+          }
+        ]
+      },
+      "O": {
+        "edit": "NMS IoU=0.5",
+        "ops": [
+          {
+            "op": "set",
+            "path": "postprocess.iou",
+            "value": 0.5
+          }
+        ]
+      },
+      "P": {
+        "edit": "resolution=1280",
+        "ops": [
+          {
+            "op": "set",
+            "path": "preprocess.imgsz",
+            "value": 1280
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "edit": "NMS IoU=0.4",
+        "accepted": false,
+        "delta": -0.009292520012157801
+      },
+      {
+        "edit": "drop {'area_lt': 16}",
+        "accepted": false,
+        "delta": 0.0
+      },
+      {
+        "edit": "max detections=100",
+        "accepted": false,
+        "delta": -0.0010215149557781245
+      },
+      {
+        "edit": "TTA sizes=[640, 1024]",
+        "accepted": true,
+        "delta": 0.014684617958532487
+      },
+      {
+        "edit": "drop {'aspect_ratio_gt': 10}",
+        "accepted": false,
+        "delta": -2.3415337416621274e-05
+      }
+    ]
+  },
+  "response": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "tokens": 508,
+    "logits": {
+      "A": 12.46110725402832,
+      "B": 10.909710884094238,
+      "C": 11.328435897827148,
+      "D": 9.596368789672852,
+      "E": 10.665973663330078,
+      "F": 9.307284355163574,
+      "G": 9.002222061157227,
+      "H": 7.106606483459473,
+      "I": 10.906651496887207,
+      "J": 8.917081832885742,
+      "K": 8.99354362487793,
+      "L": 10.03680419921875,
+      "M": 10.942249298095703,
+      "N": 10.593870162963867,
+      "O": 12.040185928344727,
+      "P": 8.692560195922852
+    }
+  },
+  "choice": "A",
+  "edit": "class-agnostic NMS=True",
+  "ops": [
+    {
+      "op": "set",
+      "path": "postprocess.agnostic_nms",
+      "value": true
+    }
+  ],
+  "delta": -0.007291985601315887,
+  "current": {
+    "metrics": {
+      "mAP50_95": 0.40810734008964067,
+      "mAP50": 0.5537205052452078,
+      "AP_small": 0.2434920352458717,
+      "AP_medium": 0.47594733602446343,
+      "AP_large": 0.5786370604369124,
+      "F1_op": 0.5116850905333705
+    },
+    "per_class_ap": {
+      "person": 0.5391634137172834,
+      "bicycle": 0.40752657381537855,
+      "car": 0.36989273881026413,
+      "motorcycle": 0.5331459895510361,
+      "airplane": 0.7728950393236873,
+      "bus": 0.6415023725223201,
+      "train": 0.6144531234318309,
+      "truck": 0.35748618479390215,
+      "boat": 0.33048757087506203,
+      "traffic light": 0.26961848922375276,
+      "fire hydrant": 0.46817911170561144,
+      "stop sign": 0.5089583958395839,
+      "parking meter": 0.5,
+      "bench": 0.18444820988613167,
+      "bird": 0.38607838720372717,
+      "cat": 0.6046206296910954,
+      "dog": 0.40935153655846485,
+      "horse": 0.7012650559786493,
+      "sheep": 0.5404185809493839,
+      "cow": 0.5868445554546082,
+      "elephant": 0.8027699198491277,
+      "bear": 0.4897454031117398,
+      "zebra": 0.5793058366211131,
+      "giraffe": 0.707226091460715,
+      "backpack": 0.16325463931583356,
+      "umbrella": 0.49822732388467306,
+      "handbag": 0.17893111583820617,
+      "tie": 0.26834384110722614,
+      "suitcase": 0.4902106671771209,
+      "frisbee": 0.7700085722858,
+      "skis": 0.3091033690212354,
+      "snowboard": 0.7079620462046206,
+      "sports ball": 0.43581208030606905,
+      "kite": 0.28893269668311655,
+      "baseball bat": 0.3632651923185081,
+      "baseball glove": 0.49133624890695377,
+      "skateboard": 0.395895867884667,
+      "surfboard": 0.5068562271675853,
+      "tennis racket": 0.2847488803560849,
+      "bottle": 0.39667378389382213,
+      "wine glass": 0.38960833405992445,
+      "cup": 0.48238182643164085,
+      "fork": 0.3090779801194605,
+      "knife": 0.11042490609943346,
+      "spoon": 0.18716509858904085,
+      "bowl": 0.4966247167552621,
+      "banana": 0.04777493017170174,
+      "apple": 0.25535960566422583,
+      "sandwich": 0.5313486255457843,
+      "orange": 0.09078458237703044,
+      "broccoli": 0.09256236367188589,
+      "carrot": 0.3123855652217615,
+      "hot dog": 0.537442664532041,
+      "pizza": 0.4814051552929035,
+      "donut": 0.2334977977858972,
+      "cake": 0.36616850777243415,
+      "chair": 0.3042770056927039,
+      "couch": 0.5295308119630239,
+      "potted plant": 0.2751568555547182,
+      "bed": 0.4403297481554486,
+      "dining table": 0.263139988266952,
+      "toilet": 0.6539105967860838,
+      "tv": 0.5346093199131163,
+      "laptop": 0.4821715607769103,
+      "mouse": 0.36847990681421083,
+      "remote": 0.3439193897953801,
+      "keyboard": 0.41195379079297323,
+      "cell phone": 0.3992075573656282,
+      "microwave": 0.3667326732673267,
+      "oven": 0.28804615824580115,
+      "sink": 0.33158714515284476,
+      "refrigerator": 0.5304730473047305,
+      "book": 0.18257519483659307,
+      "clock": 0.6608705859539055,
+      "vase": 0.3739712669825553,
+      "scissors": 0.23168316831683164,
+      "teddy bear": 0.48889567232746145,
+      "hair drier": 0.0,
+      "toothbrush": 0.0
+    },
+    "fn": {
+      "total": 1278,
+      "by_size": {
+        "small": 786,
+        "medium": 347,
+        "large": 145
+      },
+      "crowded": 844,
+      "top_classes": [
+        [
+          "person",
+          261
+        ],
+        [
+          "chair",
+          86
+        ],
+        [
+          "car",
+          64
+        ],
+        [
+          "book",
+          60
+        ],
+        [
+          "bottle",
+          46
+        ]
+      ],
+      "near_miss_count": 911,
+      "near_miss_median_score": 0.0690690279006958
+    },
+    "fp": {
+      "total": 1515,
+      "background": 441,
+      "duplicate": 369,
+      "class_confusion": 198,
+      "localization": 507,
+      "confusion_pairs": [
+        [
+          "truck",
+          "car",
+          7
+        ],
+        [
+          "sheep",
+          "cow",
+          6
+        ],
+        [
+          "cell phone",
+          "remote",
+          6
+        ],
+        [
+          "bottle",
+          "cup",
+          6
+        ],
+        [
+          "bowl",
+          "dining table",
+          6
+        ]
+      ]
+    },
+    "examples": {
+      "fp_duplicate": [
+        181666,
+        322864,
+        219578,
+        16228,
+        400573
+      ],
+      "fp_class_confusion": [
+        181666,
+        219578,
+        400573,
+        508730,
+        34873
+      ],
+      "fp_localization": [
+        181666,
+        322864,
+        219578,
+        104612,
+        400573
+      ],
+      "fp_background": [
+        181666,
+        16228,
+        104612,
+        578500,
+        168330
+      ],
+      "fn_small": [
+        181666,
+        16228,
+        400573,
+        515579,
+        578500
+      ],
+      "fn_medium": [
+        181666,
+        104612,
+        515579,
+        578500,
+        508730
+      ],
+      "fn_large": [
+        219578,
+        16228,
+        104612,
+        515579,
+        578500
+      ]
+    }
+  },
+  "candidate": {
+    "metrics": {
+      "mAP50_95": 0.4008153544883248,
+      "mAP50": 0.5452527557850362,
+      "AP_small": 0.233065094668228,
+      "AP_medium": 0.46156046725346156,
+      "AP_large": 0.5708657920347759,
+      "F1_op": 0.5179732162949345
+    },
+    "per_class_ap": {
+      "person": 0.539043006183959,
+      "bicycle": 0.3752416856473903,
+      "car": 0.3650407346578185,
+      "motorcycle": 0.5322882047065655,
+      "airplane": 0.7721626373163633,
+      "bus": 0.6185267661381524,
+      "train": 0.6158729969396584,
+      "truck": 0.3256783783143812,
+      "boat": 0.3294716981193948,
+      "traffic light": 0.27050896227414545,
+      "fire hydrant": 0.46745494130718174,
+      "stop sign": 0.5155802587931427,
+      "parking meter": 0.5,
+      "bench": 0.18065133850922707,
+      "bird": 0.37080001361446396,
+      "cat": 0.562007074243602,
+      "dog": 0.42000566902316006,
+      "horse": 0.5820223936140245,
+      "sheep": 0.5256489317968039,
+      "cow": 0.5400091038518147,
+      "elephant": 0.8027699198491277,
+      "bear": 0.53501523229246,
+      "zebra": 0.580575110250647,
+      "giraffe": 0.7077154780008782,
+      "backpack": 0.1457094212196416,
+      "umbrella": 0.49371333204222434,
+      "handbag": 0.17413718717976318,
+      "tie": 0.2692097003654269,
+      "suitcase": 0.4848875713683897,
+      "frisbee": 0.7791976976188791,
+      "skis": 0.30829106205133766,
+      "snowboard": 0.6942597831211694,
+      "sports ball": 0.43603337942445397,
+      "kite": 0.2899435364461353,
+      "baseball bat": 0.3659258042993465,
+      "baseball glove": 0.49194774337583785,
+      "skateboard": 0.3951856537596892,
+      "surfboard": 0.5097024259551703,
+      "tennis racket": 0.2805709241761701,
+      "bottle": 0.38019693524085985,
+      "wine glass": 0.38378318842238707,
+      "cup": 0.4645079101456627,
+      "fork": 0.29346378236267395,
+      "knife": 0.10942916988830124,
+      "spoon": 0.2359280875524466,
+      "bowl": 0.4839495444527984,
+      "banana": 0.059801520722000165,
+      "apple": 0.2557696754139753,
+      "sandwich": 0.46911092635981155,
+      "orange": 0.08582372039670903,
+      "broccoli": 0.0947492170361037,
+      "carrot": 0.27559022698479163,
+      "hot dog": 0.5345956045815152,
+      "pizza": 0.45094379027542325,
+      "donut": 0.2448573175584817,
+      "cake": 0.3641190004423535,
+      "chair": 0.30586157766889305,
+      "couch": 0.5111787857829394,
+      "potted plant": 0.2759937977526329,
+      "bed": 0.44231869780667016,
+      "dining table": 0.26746956544054873,
+      "toilet": 0.6129347625752896,
+      "tv": 0.5213035684873369,
+      "laptop": 0.48232881036784553,
+      "mouse": 0.36902227722772274,
+      "remote": 0.3474365222992809,
+      "keyboard": 0.41422613596103874,
+      "cell phone": 0.3631179707613542,
+      "microwave": 0.3720950433552672,
+      "oven": 0.28742634263426337,
+      "sink": 0.3339368266972055,
+      "refrigerator": 0.4974697469746975,
+      "book": 0.17287574030280214,
+      "clock": 0.6611674410362391,
+      "vase": 0.3737119844279812,
+      "scissors": 0.23168316831683164,
+      "teddy bear": 0.48142886301652865,
+      "hair drier": 0.0,
+      "toothbrush": 0.0
+    },
+    "fn": {
+      "total": 1306,
+      "by_size": {
+        "small": 789,
+        "medium": 360,
+        "large": 157
+      },
+      "crowded": 860,
+      "top_classes": [
+        [
+          "person",
+          262
+        ],
+        [
+          "chair",
+          87
+        ],
+        [
+          "car",
+          65
+        ],
+        [
+          "book",
+          61
+        ],
+        [
+          "bottle",
+          48
+        ]
+      ],
+      "near_miss_count": 853,
+      "near_miss_median_score": 0.06905116885900497
+    },
+    "fp": {
+      "total": 1411,
+      "background": 428,
+      "duplicate": 362,
+      "class_confusion": 132,
+      "localization": 489,
+      "confusion_pairs": [
+        [
+          "truck",
+          "car",
+          6
+        ],
+        [
+          "cell phone",
+          "remote",
+          5
+        ],
+        [
+          "bottle",
+          "cup",
+          5
+        ],
+        [
+          "sheep",
+          "cow",
+          4
+        ],
+        [
+          "bowl",
+          "dining table",
+          4
+        ]
+      ]
+    },
+    "examples": {
+      "fp_duplicate": [
+        181666,
+        322864,
+        219578,
+        16228,
+        400573
+      ],
+      "fp_class_confusion": [
+        181666,
+        219578,
+        508730,
+        34873,
+        263796
+      ],
+      "fp_localization": [
+        181666,
+        322864,
+        219578,
+        104612,
+        400573
+      ],
+      "fp_background": [
+        181666,
+        16228,
+        104612,
+        578500,
+        168330
+      ],
+      "fn_medium": [
+        181666,
+        104612,
+        515579,
+        578500,
+        508730
+      ],
+      "fn_small": [
+        181666,
+        16228,
+        400573,
+        515579,
+        578500
+      ],
+      "fn_large": [
+        219578,
+        16228,
+        104612,
+        515579,
+        578500
+      ]
+    }
+  },
+  "accepted": false,
+  "cost": {
+    "logical": 1000,
+    "actual": 0,
+    "cache_hit": false
+  },
+  "api_calls": 1
+}

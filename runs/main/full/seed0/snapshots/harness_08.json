@@ -1,0 +1,22 @@
+{
+  "version": "v4",
+  "preprocess": {
+    "imgsz": 640,
+    "rect": true
+  },
+  "inference": {
+    "tta_hflip": false,
+    "tta_scales": [
+      640,
+      1024
+    ],
+    "max_det": 300
+  },
+  "postprocess": {
+    "conf": 0.25,
+    "iou": 0.65,
+    "agnostic_nms": false,
+    "per_class_conf": {}
+  },
+  "rules": []
+}

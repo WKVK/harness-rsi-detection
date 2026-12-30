@@ -1,0 +1,132 @@
+{
+  "mode": "logs",
+  "runs": {
+    "full/seed0": {
+      "rounds": 15,
+      "accepted": 5,
+      "final_dev": 0.4135282151539825,
+      "rollback": {
+        "version": "v4",
+        "dev": 0.40914360858137727
+      }
+    },
+    "full/seed1": {
+      "rounds": 15,
+      "accepted": 4,
+      "final_dev": 0.4098765046709694,
+      "rollback": {
+        "version": "v3",
+        "dev": 0.4092479176611924
+      }
+    },
+    "full/seed2": {
+      "rounds": 15,
+      "accepted": 3,
+      "final_dev": 0.41199586919043524,
+      "rollback": {
+        "version": "v2",
+        "dev": 0.40969510626837247
+      }
+    },
+    "no_feedback/seed0": {
+      "rounds": 15,
+      "accepted": 3,
+      "final_dev": 0.41285487064945753,
+      "rollback": {
+        "version": "v2",
+        "dev": 0.4082114018322042
+      }
+    },
+    "no_feedback/seed1": {
+      "rounds": 15,
+      "accepted": 5,
+      "final_dev": 0.4133430575251529,
+      "rollback": {
+        "version": "v4",
+        "dev": 0.4117126930492757
+      }
+    },
+    "no_feedback/seed2": {
+      "rounds": 15,
+      "accepted": 2,
+      "final_dev": 0.4082114018322042,
+      "rollback": {
+        "version": "v1",
+        "dev": 0.40810734008964067
+      }
+    },
+    "random/seed0": {
+      "rounds": 15,
+      "accepted": 4,
+      "final_dev": 0.4116868608241587,
+      "rollback": {
+        "version": "v3",
+        "dev": 0.41093060707391116
+      }
+    },
+    "random/seed1": {
+      "rounds": 15,
+      "accepted": 5,
+      "final_dev": 0.4133430575251529,
+      "rollback": {
+        "version": "v4",
+        "dev": 0.4098216970896962
+      }
+    },
+    "random/seed2": {
+      "rounds": 15,
+      "accepted": 3,
+      "final_dev": 0.41093060707391116,
+      "rollback": {
+        "version": "v2",
+        "dev": 0.4092606016147744
+      }
+    },
+    "no_memory/seed0": {
+      "rounds": 15,
+      "accepted": 5,
+      "final_dev": 0.4109188036735894,
+      "rollback": {
+        "version": "v4",
+        "dev": 0.4092502305855042
+      }
+    },
+    "imgsz/seed0": {
+      "rounds": 15,
+      "accepted": 0,
+      "final_dev": 0.3934227221311082,
+      "rollback": null
+    },
+    "tta/seed0": {
+      "rounds": 15,
+      "accepted": 3,
+      "final_dev": 0.41132745537950693,
+      "rollback": {
+        "version": "v2",
+        "dev": 0.4101505243432124
+      }
+    },
+    "nms/seed0": {
+      "rounds": 15,
+      "accepted": 1,
+      "final_dev": 0.39354180809586387,
+      "rollback": {
+        "version": "v0",
+        "dev": 0.3934227221311082
+      }
+    },
+    "rules/seed0": {
+      "rounds": 15,
+      "accepted": 1,
+      "final_dev": 0.3934281605074505,
+      "rollback": {
+        "version": "v0",
+        "dev": 0.3934227221311082
+      }
+    }
+  },
+  "dev_distinct": null,
+  "status": "PASS",
+  "seal_sha256": "53eb6b16e34c0b7f0dcfe4c59e8ab10588044c23504cec168afc44b97674b243",
+  "test_sha256": "a221ed7b5b4d0e00ce9035fed27c5d3f7447dfd1c53e1c19e10fc062186703c0"
+}

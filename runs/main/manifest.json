@@ -1,0 +1,39 @@
+{
+  "groups": [
+    "full",
+    "no_feedback",
+    "random",
+    "no_memory",
+    "imgsz",
+    "tta",
+    "nms",
+    "rules"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rounds": 15,
+  "patience": 0,
+  "split_sha256": "1162503e8c293f3a2e31ddfde1f0d29f807da6aa201524bd4a7c891f15014290",
+  "initial_sha256": "aa81f65cbbab5dc60ffa1000dcec9183fd5867565b301add3ed601ff92623e8d",
+  "weight_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "dev_images_sha256": "0ae70928716781c6e9a29cbd64d283ddbfb59706a666f0b6d6ceba9ed1418bcc",
+  "cache_id": "047460c51800f514e33fd4707033f4753260c9a5d3331597b92e395595e5d19d",
+  "versions": {
+    "python": "3.12.13",
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
+    "ultralytics": "8.3.230",
+    "pycocotools": "2.0.11",
+    "numpy": "2.4.6",
+    "opencv-python": "4.11.0.86",
+    "transformers": "5.13.0",
+    "tokenizers": "0.22.2",
+    "scipy": "1.15.3"
+  },
+  "proposer": "Qwen/Qwen2.5-0.5B-Instruct",
+  "lm_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+}

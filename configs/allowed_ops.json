@@ -1,0 +1,19 @@
+{
+  "max_ops": 3,
+  "max_rules": 10,
+  "set": {
+    "preprocess.imgsz": {"enum": [640, 800, 960, 1280]},
+    "inference.tta_hflip": {"type": "boolean"},
+    "inference.tta_scales": {"nonempty_unique_subset": [640, 800, 1024], "note": "640 represents imgsz"},
+    "inference.max_det": {"type": "integer", "min": 100, "max": 300},
+    "postprocess.iou": {"type": "number", "min": 0.3, "max": 0.9},
+    "postprocess.agnostic_nms": {"type": "boolean"},
+    "postprocess.conf": {"type": "number", "min": 0.05, "max": 0.9},
+    "postprocess.per_class_conf": {"type": "object", "keys": "COCO class names", "values": "same range as postprocess.conf"}
+  },
+  "add_rule": {
+    "when": {"class": "COCO class name", "area_lt": ">0", "area_gt": ">=0", "aspect_ratio_gt": ">=1"},
+    "then": "drop",
+    "note": "AND of one or more conditions. Area in original pixels, aspect ratio = max(w/h,h/w)."
+  }
+}

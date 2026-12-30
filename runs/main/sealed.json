@@ -1,0 +1,370 @@
+{
+  "configs": {
+    "frozen": {
+      "version": "v0",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": false,
+        "tta_scales": [
+          640
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.7,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "full/seed0": {
+      "version": "v5",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": true,
+        "tta_scales": [
+          640,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.65,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "full/seed1": {
+      "version": "v4",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": true,
+        "tta_scales": [
+          640,
+          800
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.65,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": [
+        {
+          "when": {
+            "area_lt": 16
+          },
+          "then": "drop"
+        }
+      ]
+    },
+    "full/seed2": {
+      "version": "v3",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": true,
+        "tta_scales": [
+          640,
+          800,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.55,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "no_feedback/seed0": {
+      "version": "v3",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": true,
+        "tta_scales": [
+          640,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.6,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "no_feedback/seed1": {
+      "version": "v5",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": true,
+        "tta_scales": [
+          640,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.65,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": [
+        {
+          "when": {
+            "aspect_ratio_gt": 10
+          },
+          "then": "drop"
+        }
+      ]
+    },
+    "no_feedback/seed2": {
+      "version": "v2",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": false,
+        "tta_scales": [
+          640,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.6,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "random/seed0": {
+      "version": "v4",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": true,
+        "tta_scales": [
+          640,
+          800,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.6,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "random/seed1": {
+      "version": "v5",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": true,
+        "tta_scales": [
+          640,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.65,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": [
+        {
+          "when": {
+            "aspect_ratio_gt": 10
+          },
+          "then": "drop"
+        }
+      ]
+    },
+    "random/seed2": {
+      "version": "v3",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": false,
+        "tta_scales": [
+          640,
+          800,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.6,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "no_memory/seed0": {
+      "version": "v5",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": false,
+        "tta_scales": [
+          640,
+          800,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.6,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": [
+        {
+          "when": {
+            "area_lt": 16
+          },
+          "then": "drop"
+        }
+      ]
+    },
+    "imgsz/seed0": {
+      "version": "v0",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": false,
+        "tta_scales": [
+          640
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.7,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "tta/seed0": {
+      "version": "v3",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": true,
+        "tta_scales": [
+          640,
+          1024
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.7,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "nms/seed0": {
+      "version": "v1",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": false,
+        "tta_scales": [
+          640
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.65,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": []
+    },
+    "rules/seed0": {
+      "version": "v1",
+      "preprocess": {
+        "imgsz": 640,
+        "rect": true
+      },
+      "inference": {
+        "tta_hflip": false,
+        "tta_scales": [
+          640
+        ],
+        "max_det": 300
+      },
+      "postprocess": {
+        "conf": 0.25,
+        "iou": 0.7,
+        "agnostic_nms": false,
+        "per_class_conf": {}
+      },
+      "rules": [
+        {
+          "when": {
+            "aspect_ratio_gt": 10
+          },
+          "then": "drop"
+        }
+      ]
+    }
+  },
+  "manifest_sha256": "3ed80b0b40b696e63baee59fd59e69105ac48aa11343df19ffe5ced4aeb2067f"
+}

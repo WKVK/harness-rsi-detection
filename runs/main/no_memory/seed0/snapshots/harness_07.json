@@ -1,0 +1,29 @@
+{
+  "version": "v3",
+  "preprocess": {
+    "imgsz": 640,
+    "rect": true
+  },
+  "inference": {
+    "tta_hflip": false,
+    "tta_scales": [
+      640,
+      800
+    ],
+    "max_det": 300
+  },
+  "postprocess": {
+    "conf": 0.25,
+    "iou": 0.65,
+    "agnostic_nms": false,
+    "per_class_conf": {}
+  },
+  "rules": [
+    {
+      "when": {
+        "area_lt": 16
+      },
+      "then": "drop"
+    }
+  ]
+}
