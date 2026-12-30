@@ -57,7 +57,7 @@ def evaluate(gt, predictions, harness):
             per_class[names[cat]] = float(valid.mean())
     signature = diagnose(gt, predictions, harness)
     positions = {"mAP50_95": 0, "mAP50": 1, "AP_small": 3, "AP_medium": 4, "AP_large": 5}
-    # COCO uses -1 for a stratum without GT. The report uses zero for empty strata.
+    # COCO uses -1 for a stratum without GT. Use zero for empty strata.
     metrics = {key: max(0.0, float(ev.stats[i])) for key, i in positions.items()}
     metrics["F1_op"] = signature.pop("F1_op")
     return {"metrics": metrics, "per_class_ap": per_class, **signature}

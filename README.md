@@ -2,7 +2,6 @@
 
 在 COCO val2017 上，系统根据当前检测误差提案，只改 JSON 推理配置。候选的开发集 mAP 严格提升才会传给下一轮。检测器、提案模型、数据和评测器保持固定。
 
-- [技术报告 PDF](output/pdf/Harness-RSI.pdf) 和 [Markdown 源稿](docs/report.md)
 - [离线迭代回放](runs/main/results/explorer.html) 可下载后直接用浏览器打开。切换组别、种子与轮次，查看补丁、提案前反馈、选项分数和回滚。
 - [结果表](runs/main/results/summary.csv)、[分类 AP](runs/main/results/per_class.csv)、[测试集配对区间](runs/main/results/bootstrap.json) 和 [评测重放记录](runs/main/results/verification_accepted.json)
 
@@ -86,5 +85,3 @@ python -m scripts.verify --run runs/quick --mode all
 **选择规则**　`candidate` 存候选的完整开发集评测，`current` 存决策后的评测。第 t 轮实际输入来自第 t−1 轮的 `current`。种子 0 用最大分数，1、2 用温度 0.7。从最近 5 轮尝试中排除操作，若无可选项则恢复全部合法项。无记忆组同时取消历史和去重。可设置 `--patience 5` 开启早停。每轮使用一项合法操作，架构允许最多三项，测试覆盖越权与非法补丁。字母与补丁一一对应，模型没有自由生成代码的入口。
 
 **成本和复现边界**　`api_calls` 指本地语言模型调用，未使用外部 API。下载完成后可断网运行。检测输出按权重、图像内容、推理环境、长边和翻转缓存至 `.cache/boxes/`，保留 NMS 之前的低阈值框。正式运行预计算了 dev 的 10 种视图，部分预计算与首轮并行。`cost.actual` 仅计当前调用的缓存未命中次数，不包含预计算。`cost.logical` 是不考虑缓存的图像前向次数，适合比较各方案。相同提案轮数不保证相同计算量。跨平台的算子和量化实现可能使微小分差或选择变化，随附响应可离线重放。
-
-**报告排版**　`docs/report.md` 是可编辑源稿。Windows 上安装可选依赖 `python -m pip install reportlab==4.4.9`，再运行 `python docs/render.py` 即可生成 PDF，默认使用系统微软雅黑字体。实验与验证不依赖 PDF 工具。
